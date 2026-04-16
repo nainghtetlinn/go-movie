@@ -7,3 +7,8 @@ services:
     environment:
       MONGODB_INITDB_ROOT_USERNAME: root
       MONGODB_INITDB_ROOT_PASSWORD: example
+    volumes:
+      - go_movie_data:/data/db
+
+volumes:
+  go_movie_data:
