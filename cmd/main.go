@@ -16,6 +16,7 @@ func main() {
 	})
 
 	router.GET("/movies", controllers.GetMovies())
+	router.GET("/movies/:imdb_id", controllers.GetMovie())
 
 	if err := router.Run(":8080"); err != nil {
 		os.Exit(1)
