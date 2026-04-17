@@ -15,8 +15,6 @@ import (
 
 var movieCollection *mongo.Collection = database.OpenCollection("movies")
 
-var validate = validator.New()
-
 func GetMovies() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		ctx, cancel := context.WithTimeout(context.Background(), 100*time.Second)
@@ -73,6 +71,8 @@ func AddMovie() gin.HandlerFunc {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input"})
 			return
 		}
+
+		validate := validator.New()
 
 		if err := validate.Struct(movie); err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Validation failed", "details": err.Error()})
