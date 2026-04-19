@@ -16,7 +16,7 @@ import (
 	"github.com/nainghtetlinn/go-movie/database"
 	"github.com/nainghtetlinn/go-movie/models"
 	"github.com/nainghtetlinn/go-movie/utils"
-	"github.com/tmc/langchaingo/llms/googleai"
+	"github.com/tmc/langchaingo/llms/ollama"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
@@ -179,16 +179,13 @@ func GetReviewRanking(admin_review string) (string, int, error) {
 		log.Println("Warning: .env file not found")
 	}
 
-	GeminiApiKey := os.Getenv("GEMINI_API_KEY")
+	OllamaUrl := os.Getenv("OLLAMA_URL")
 
-	if GeminiApiKey == "" {
-		return "", 0, errors.New("could not read GEMINI_API_KEY")
+	if OllamaUrl == "" {
+		return "", 0, errors.New("could not read OLLAMA_URL")
 	}
 
-	llm, err := googleai.New(
-		context.Background(),
-		googleai.WithAPIKey(GeminiApiKey),
-	)
+	llm, err := ollama.New(ollama.WithServerURL(OllamaUrl), ollama.WithModel("llama3.2:3b"))
 
 	if err != nil {
 		return "", 0, err
